@@ -7,22 +7,18 @@ class Solution:
     def oddEvenList(self, head: ListNode | None) -> ListNode | None:
         if head is None or head.next is None:
             return head
-        curr = head
-        even = ListNode(0)
-        temp = even
-        even.next = head.next
-        while curr and curr.next: #[1,2,3,4]
-            if curr.next.next:
-                curr.next = curr.next.next # next 1->2 becomes = 1->3
-            else:
-                even.next = curr.next
-                curr.next = None
-                break
-            curr = curr.next #3
-            even = even.next #2->3
-            even.next = curr.next #3->4
         odd = head
-        while not odd.next is None:
+        dummy = ListNode(0)
+        dummy.next = head
+        even = dummy
+        while odd.next and odd.next.next:
+            even.next = odd.next
+            odd.next = odd.next.next
             odd = odd.next
-        odd.next = temp.next
+            even = even.next
+        o_nxt = odd.next
+        odd.next = None
+        even.next = o_nxt
+        odd.next = dummy.next
         return head
+            

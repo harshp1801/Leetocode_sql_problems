@@ -16,9 +16,7 @@ class Solution:
             return head.next
         n = counter-n
         new_head = head
-        for i in range(n):
-            if i == n-1:
-                new_head.next = new_head.next.next
-                break
+        for i in range(n-1):
             new_head = new_head.next
+        new_head.next = new_head.next.next
         return head

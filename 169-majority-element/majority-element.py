@@ -7,6 +7,7 @@ class Solution:
                 curr_cnt+=1
             elif curr_cnt == 0:
                 candidate = nums[i]
+                curr_cnt = 1
             else:
                 curr_cnt-=1
         return candidate

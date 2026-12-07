@@ -1,14 +1,14 @@
 class Solution:
     def twoSum(self, numbers: list[int], target: int) -> list[int]:
-        dct = {}
-        for i in range (len(numbers)):
-            num = numbers[i]
-            diff = target - num
-            if num in dct:
-                return [dct[num],i+1]
+        p1 = 0
+        p2 = len(numbers)-1
+        while p1<p2:
+            numsum = numbers[p1]+numbers[p2]
+            if numsum < target:
+                p1+=1
+            elif numsum > target:
+                p2-=1
             else:
-                dct[diff] = i+1
-
-
+                return [p1+1, p2+1]
 
         

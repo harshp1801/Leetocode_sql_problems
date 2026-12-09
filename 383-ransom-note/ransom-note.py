@@ -15,6 +15,9 @@ class Solution:
         for element in ransomNote:
             if element not in dct:
                 return False
-            if ransomNote.count(element) > dct[element]:
-                return False
+            else:
+                if dct[element]>0:
+                    dct[element]-=1
+                else:
+                    return False
         return True

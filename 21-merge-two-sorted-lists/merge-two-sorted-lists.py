@@ -12,15 +12,11 @@ class Solution:
         while l1_ and l2_:
             print(output_)
             if l1_.val>=l2_.val:
-                nxt = l2_.next
-                l2_.next = None
                 new_node_.next = l2_
-                l2_ = nxt
+                l2_ = l2_.next
             elif l2_.val>=l1_.val:
-                nxt = l1_.next
-                l1_.next = None
                 new_node_.next = l1_
-                l1_ = nxt
+                l1_ = l1_.next
             new_node_ = new_node_.next
         if l1_:
             new_node_.next = l1_

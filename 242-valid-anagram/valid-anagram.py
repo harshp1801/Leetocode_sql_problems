@@ -13,11 +13,6 @@ class Solution:
                 char_t[t[i]] = 1
             else:
                 char_t[t[i]]+=1            
-
-        for i in char_t.keys():
-            if char_s.get(i) is None or char_t[i] != char_s[i]:
-                return False
-        return True
-
+        return char_s == char_t
 
         
